@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розыгрыш денег - Скачай приложение и выиграй!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .prize-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .prize-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .download-section {
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .download-btn::before {
+            content: '📱';
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .comments-section {
+            width: 100%;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .comments-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .comment {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .comment:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .comment-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .comment-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comment-amount {
+            margin-left: auto;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .comment-text {
+            opacity: 0.9;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .comment-time {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .prize-amount {
+                font-size: 2.5rem;
+            }
+
+            .download-btn {
+                padding: 18px 40px;
+                font-size: 1.1rem;
+            }
+
+            .comments-title {
+                font-size: 1.5rem;
+            }
+
+            .comment {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .prize-amount {
+                font-size: 2rem;
+            }
+
+            .download-btn {
+                padding: 16px 35px;
+                font-size: 1rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Розыгрыш денег! 🎉</h1>
+            <p class="subtitle">Скачай приложение и выиграй крупный приз!</p>
+        </div>
+
+        <div class="prize-info">
+            <div class="prize-amount">50 000 ₽</div>
+            <p>Главный приз розыгрыша</p>
+        </div>
+
+        <div class="download-section">
+            <a href="app.apk" download class="download-btn">Скачать приложение</a>
+        </div>
+
+        <div class="comments-section">
+            <h2 class="comments-title">Отзывы победителей</h2>
+            
+            <div class="comment">
+                <div class="comment-header">
+                    <div class="comment-avatar">А</div>
+                    <div class="comment-name">Анна М.</div>
+                    <div class="comment-amount">+15 000 ₽</div>
+                </div>
+                <div class="comment-text">
+                    Не верила, что это реально работает! Скачала приложение, прошла регистрацию и через неделю получила выигрыш. Все честно, деньги пришли на карту. Спасибо!
+                </div>
+                <div class="comment-time">2 часа назад</div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-header">
+                    <div class="comment-avatar">Д</div>
+                    <div class="comment-name">Дмитрий К.</div>
+                    <div class="comment-amount">+8 500 ₽</div>
+                </div>
+                <div class="comment-text">
+                    Отличное приложение! Удобный интерфейс, все понятно. Выиграл приз в первой же неделе использования. Рекомендую всем попробовать!
+                </div>
+                <div class="comment-time">5 часов назад</div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-header">
+                    <div class="comment-avatar">М</div>
+                    <div class="comment-name">Мария С.</div>
+                    <div class="comment-amount">+12 000 ₽</div>
+                </div>
+                <div class="comment-text">
+                    Друзья посоветовали, сначала сомневалась. Но решила попробовать и не пожалела! Выигрыш пришел быстро, все прозрачно. Теперь сама рекомендую!
+                </div>
+                <div class="comment-time">1 день назад</div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-header">
+                    <div class="comment-avatar">И</div>
+                    <div class="comment-name">Игорь В.</div>
+                    <div class="comment-amount">+20 000 ₽</div>
+                </div>
+                <div class="comment-text">
+                    Самый крупный выигрыш в моей жизни! Приложение работает отлично, никаких проблем. Деньги получил на следующий день после розыгрыша. Супер!
+                </div>
+                <div class="comment-time">2 дня назад</div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-header">
+                    <div class="comment-avatar">Е</div>
+                    <div class="comment-name">Елена П.</div>
+                    <div class="comment-amount">+6 000 ₽</div>
+                </div>
+                <div class="comment-text">
+                    Простое и понятное приложение. Не нужно ничего сложного делать, просто участвуй в розыгрышах. Я выиграла уже дважды! Очень довольна.
+                </div>
+                <div class="comment-time">3 дня назад</div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-header">
+                    <div class="comment-avatar">С</div>
+                    <div class="comment-name">Сергей Н.</div>
+                    <div class="comment-amount">+10 000 ₽</div>
+                </div>
+                <div class="comment-text">
+                    Отличный сервис! Все работает как часы. Выигрыш получил быстро, без задержек. Приложение удобное, интерфейс приятный. Всем советую!
+                </div>
+                <div class="comment-time">4 дня назад</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
